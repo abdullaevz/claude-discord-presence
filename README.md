@@ -2,7 +2,7 @@
 
 <img src="assets/preview.svg" alt="Example Discord activity card showing Claude Code" width="100%">
 
-<br>
+<br><br>
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-5865F2?style=flat-square)](LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?style=flat-square)](#install)
@@ -76,10 +76,11 @@ The Application ID is public. Never share a bot token or client secret, this plu
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[Claude Code hooks] --> B[Background process] --> C[Discord desktop app] --> D[Your profile]
-```
+<div align="center">
+
+**Claude Code hooks** &nbsp;→&nbsp; **Background process** &nbsp;→&nbsp; **Discord desktop app** &nbsp;→&nbsp; **Your profile**
+
+</div>
 
 Claude Code hooks report what the session is doing. A small background process passes it to the Discord app on your computer, and exits when no active session is left. The activity also hides after 15 minutes of waiting for you.
 
