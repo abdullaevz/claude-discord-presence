@@ -1,0 +1,16 @@
+{
+  "name": "discord-presence",
+  "version": "1.0.0",
+  "description": "Shows your Claude Code activity on your Discord profile (Rich Presence)",
+  "author": {
+    "name": "abdullaevz",
+    "url": "https://github.com/abdullaevz"
+  },
+  "homepage": "https://github.com/abdullaevz/claude-discord-presence",
+  "repository": "https://github.com/abdullaevz/claude-discord-presence",
+  "license": "MIT",
+  "keywords": [
+    "discord",
+    "rich-presence"
+  ]
+}

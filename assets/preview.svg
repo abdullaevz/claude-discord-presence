@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="320" viewBox="0 0 880 320" role="img" aria-label="Example Discord activity card: Playing Claude Code, Coding with Claude, Editing code, 12:34 elapsed" font-family="'Segoe UI',Helvetica,Arial,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2350"/><stop offset="1" stop-color="#14151c"/></linearGradient>
+    <linearGradient id="icon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0a27c"/><stop offset="1" stop-color="#c8643c"/></linearGradient>
+  </defs>
+  <rect width="880" height="320" rx="20" fill="url(#bg)"/>
+  <text x="48" y="126" fill="#ffffff" font-size="34" font-weight="700">Discord Presence</text>
+  <text x="48" y="164" fill="#ffffff" font-size="34" font-weight="700">for Claude Code</text>
+  <text x="48" y="204" fill="#b9b6cc" font-size="17">Your coding session, live on your profile.</text>
+  <g transform="translate(440 66)">
+    <rect width="392" height="188" rx="14" fill="#232428" stroke="#3a3c43"/>
+    <text x="22" y="36" fill="#dbdee1" font-size="14" font-weight="600">Playing</text>
+    <rect x="22" y="54" width="108" height="108" rx="14" fill="url(#icon)"/>
+    <path d="M52 88l20 20-20 20M82 130h22" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="150" y="80" fill="#f2f3f5" font-size="18" font-weight="700">Claude Code</text>
+    <text x="150" y="104" fill="#dbdee1" font-size="15">Coding with Claude</text>
+    <text x="150" y="127" fill="#dbdee1" font-size="15">Editing code</text>
+    <circle cx="155" cy="148" r="4" fill="#43b581"/>
+    <text x="166" y="153" fill="#43b581" font-size="14" font-weight="600">12:34</text>
+  </g>
+</svg>

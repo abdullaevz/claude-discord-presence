@@ -1,0 +1,14 @@
+{
+  "name": "claude-discord-presence",
+  "description": "Discord Rich Presence for Claude Code",
+  "owner": {
+    "name": "abdullaevz"
+  },
+  "plugins": [
+    {
+      "name": "discord-presence",
+      "source": "./plugins/discord-presence",
+      "description": "Shows your Claude Code activity on your Discord profile"
+    }
+  ]
+}
