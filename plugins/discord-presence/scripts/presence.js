@@ -26,7 +26,8 @@ const BUSY_LIMIT_MS = 60 * 60 * 1000; // hide a "working" session with no events
 const TYPES = { playing: 0, listening: 2, watching: 3, competing: 5 };
 
 // state "auto" = live status, anything else is shown as fixed text
-const DEFAULTS = { enabled: true, clientId: '1586187532255760486', showProject: false, showState: true, details: 'Coding with Claude', state: 'auto', type: 'playing' };
+// extraHours is added to the elapsed time shown on the profile
+const DEFAULTS = { enabled: true, clientId: '1586187532255760486', showProject: false, showState: true, details: 'Coding with Claude', state: 'auto', type: 'playing', extraHours: 0 };
 
 function readJson(file, fallback) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '')); } catch { return fallback; }
@@ -99,7 +100,7 @@ function buildActivity(sessions, cfg) {
     type: TYPES[cfg.type] ?? 0,
     details: cfg.showProject && top.project ? `Project: ${top.project}`.slice(0, 128) : cfg.details,
     state: sessions.length > 1 ? `${top.state} (${sessions.length} sessions)` : top.state,
-    timestamps: { start: Math.min(...sessions.map((s) => s.start)) },
+    timestamps: { start: Math.min(...sessions.map((s) => s.start)) - cfg.extraHours * 3600000 },
     instance: false,
   };
   if (cfg.state !== 'auto') activity.state = cfg.state;
@@ -164,7 +165,7 @@ function runDaemon() {
         const msg = JSON.parse(text);
         if (msg.evt === 'READY') { connected = true; lastSent = ''; log('connected'); update(); }
         else if (msg.evt === 'ERROR') log(`Discord error: ${text}`);
-        else if (msg.cmd === 'SET_ACTIVITY') log(`shown: ${msg.data && `type ${msg.data.type} | ${msg.data.details} | ${msg.data.state || '(no state)'}`}`);
+        else if (msg.cmd === 'SET_ACTIVITY') log(`shown: ${msg.data && `type ${msg.data.type} | ${msg.data.details} | ${msg.data.state || '(no state)'} | start ${msg.data.timestamps?.start}`}`);
       }
     });
     s.on('error', () => {});
@@ -204,6 +205,10 @@ function parseSetting(key, value) {
   if (typeof DEFAULTS[key] === 'boolean') {
     if (value !== 'true' && value !== 'false') fail(`${key} must be true or false`);
     return value === 'true';
+  }
+  if (key === 'extraHours') {
+    if (!/^\d{1,5}$/.test(value)) fail('extraHours must be a whole number from 0 to 99999');
+    return Number(value);
   }
   if (key === 'type' && !Object.hasOwn(TYPES, value)) fail(`type must be one of: ${Object.keys(TYPES).join(', ')}`);
   if (key === 'clientId' && !/^\d{17,20}$/.test(value)) fail('clientId must be the 17-20 digit Application ID');

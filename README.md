@@ -57,6 +57,7 @@ Or say what you want after it, for example `watching, details "Exploring the for
 | `state` | `auto` | Second line: `auto` for live status, or your own text |
 | `showState` | `true` | Shows or hides the second line |
 | `showProject` | `false` | Shows the project folder name instead of `details` |
+| `extraHours` | `0` | Hours added to the elapsed time, `0` shows the real time |
 | `clientId` | built in | Your own Discord application, for a different name and icon |
 
 Settings are stored in `~/.claude/discord-presence/config.json` and survive plugin updates.

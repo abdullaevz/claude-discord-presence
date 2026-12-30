@@ -29,6 +29,7 @@ If the arguments already say what to change, run the command without asking.
 | Project folder name as details | `presence set showProject true` |
 | Fixed state text | `presence set showState true state "<text>"` |
 | Live state | `presence set showState true state auto` |
+| Add hours to the elapsed time (0 = real time) | `presence set extraHours 600` |
 | Hide the state line | `presence set showState false` |
 | Another Application ID (optional, one is built in) | `presence set clientId <ID>` |
 
